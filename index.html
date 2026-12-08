@@ -103,12 +103,12 @@
 #subjects h2{font-size:clamp(28px,3.6vw,40px);margin:.2em 0 .3em}
 #subjects .intro{color:var(--sub);margin:0 0 32px;max-width:40em}
 .books{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-.book{--c:var(--ai);position:relative;display:flex;flex-direction:column;background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);text-decoration:none;color:var(--ink);overflow:hidden;transition:transform .2s ease,box-shadow .2s ease;min-height:300px}
+.book{--c:var(--ai);position:relative;display:flex;flex-direction:column;background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);text-decoration:none;color:var(--ink);overflow:hidden;transition:transform .2s ease,box-shadow .2s ease;min-height:220px}
 .book:hover{transform:translateY(-4px);box-shadow:0 2px 4px rgba(20,30,60,.08),0 18px 36px rgba(20,30,60,.14)}
 .book .spine{height:14px;background:var(--c)}
 .book .body{padding:22px 22px 20px;display:flex;flex-direction:column;flex:1}
 .book .yr{font-size:13px;color:var(--sub);font-weight:700}
-.book h3{font-size:44px;font-weight:900;color:var(--c);margin:8px 0 10px;letter-spacing:.06em}
+.book h3{font-size:48px;font-weight:900;color:var(--c);margin:28px 0 24px;letter-spacing:.06em}
 .book dl{margin:0 0 18px;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:15px}
 .book dt{color:var(--sub)}
 .book dd{margin:0;font-weight:700;text-align:right}
@@ -123,10 +123,10 @@
     <h2>教科をえらんで、はじめよう</h2>
     <p class="intro">どの教科も「問題」と「先生の解説動画」をならべて見られます。2科型の人は国語と算数、4科型の人は理科と社会にも挑戦しましょう。</p>
     <div class="books">
-      <a class="book" href="kokugo.html" style="--c:var(--kokugo)"><div class="spine"></div><div class="body"><span class="vid" data-v="kokugo">解説動画</span><h3>国語</h3><dl><dt>試験時間</dt><dd>45分</dd><dt>大問</dt><dd>2題</dd><dt>出題</dt><dd>説明文・物語</dd></dl><span class="go">問題と解説を開く<i>→</i></span></div></a>
-      <a class="book" href="sansu.html" style="--c:var(--sansu)"><div class="spine"></div><div class="body"><span class="vid" data-v="sansu">解説動画</span><h3>算数</h3><dl><dt>試験時間</dt><dd>45分</dd><dt>大問</dt><dd>4題</dd><dt>出題</dt><dd>計算・小問・場合の数・グラフ</dd></dl><span class="go">問題と解説を開く<i>→</i></span></div></a>
-      <a class="book" href="rika.html" style="--c:var(--rika)"><div class="spine"></div><div class="body"><span class="vid" data-v="rika">解説動画</span><h3>理科</h3><dl><dt>試験時間</dt><dd>25分</dd><dt>大問</dt><dd>4題</dd><dt>出題</dt><dd>生物・地学・化学・物理</dd></dl><span class="go">問題と解説を開く<i>→</i></span></div></a>
-      <a class="book" href="shakai.html" style="--c:var(--shakai)"><div class="spine"></div><div class="body"><span class="vid" data-v="shakai">解説動画</span><h3>社会</h3><dl><dt>試験時間</dt><dd>25分</dd><dt>大問</dt><dd>3題</dd><dt>出題</dt><dd>歴史・地理・公民と時事</dd></dl><span class="go">問題と解説を開く<i>→</i></span></div></a>
+      <a class="book" href="kokugo.html" style="--c:var(--kokugo)"><div class="spine"></div><div class="body"><span class="vid" data-v="kokugo">解説動画</span><h3>国語</h3><span class="go">問題と解説を開く<i>→</i></span></div></a>
+      <a class="book" href="sansu.html" style="--c:var(--sansu)"><div class="spine"></div><div class="body"><span class="vid" data-v="sansu">解説動画</span><h3>算数</h3><span class="go">問題と解説を開く<i>→</i></span></div></a>
+      <a class="book" href="rika.html" style="--c:var(--rika)"><div class="spine"></div><div class="body"><span class="vid" data-v="rika">解説動画</span><h3>理科</h3><span class="go">問題と解説を開く<i>→</i></span></div></a>
+      <a class="book" href="shakai.html" style="--c:var(--shakai)"><div class="spine"></div><div class="body"><span class="vid" data-v="shakai">解説動画</span><h3>社会</h3><span class="go">問題と解説を開く<i>→</i></span></div></a>
     </div>
   </div>
 </section>
