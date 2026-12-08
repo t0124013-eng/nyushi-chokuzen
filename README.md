@@ -17,7 +17,7 @@
 
 ## 文面を変える
 - 応援メッセージ：index.html の「応援メッセージ」の部分と、各教科HTMLの最後の `cheer`
-- ポイント・答え：各教科HTMLの `sections` の中（points＝ポイント、answers＝[問, 答え, ひと言]）
+- 答え・解説：各教科HTMLの `sections` の中の answers（[問, 答え, 解き方のひと言]）
 
 ## GitHub Pagesで公開する
 1. GitHubで新しいリポジトリを作る（例：sakuragaoka-taisaku）

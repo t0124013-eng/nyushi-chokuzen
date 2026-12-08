@@ -75,7 +75,7 @@ body.subj{--c:var(--ai);--split:58%}
 .qhead .no{font-family:var(--head);font-weight:900;color:#fff;background:var(--c);border-radius:8px;padding:0 10px;font-size:18px}
 .qhead h2{font-size:20px;flex:1}
 .qhead .tm{font-size:13px;color:var(--sub);font-weight:700;white-space:nowrap}
-.qacts{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 14px}
+.qacts{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 16px}
 .qacts button{min-height:40px;padding:4px 14px;border-radius:999px;border:1.5px solid var(--c);background:#fff;color:var(--c);font-weight:700;font-size:14px}
 .qacts button.solid{background:var(--c);color:#fff}
 .mode{display:grid;grid-template-columns:1fr 1fr;background:#f1f2f5;border-radius:12px;padding:4px;gap:4px;margin-bottom:14px}

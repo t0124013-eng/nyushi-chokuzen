@@ -63,7 +63,7 @@
 
     <div class="split" id="split" role="separator" aria-orientation="vertical" aria-label="問題と解説の幅を調整" tabindex="0"></div>
 
-    <aside class="side" id="side" aria-label="解説動画と答え">
+    <aside class="side" id="side" aria-label="解説動画と答え合わせ">
       <div class="video" id="video">
         <div class="vbox">
           ${VID ? '<div class="player"><div id="yt"></div></div>' :
@@ -77,7 +77,7 @@
         </div>` : ''}
         <div class="tabs" role="tablist">
           <button type="button" role="tab" data-tab="prob" aria-selected="true">問題を見る</button>
-          <button type="button" role="tab" data-tab="side" aria-selected="false">ポイントと答え</button>
+          <button type="button" role="tab" data-tab="side" aria-selected="false">答え合わせ</button>
         </div>
       </div>
 
@@ -178,7 +178,7 @@
 
   /* ---------- 大問の表示 ---------- */
   const marks = store.get('marks', {});   // { "1-問1": "o" | "x" }
-  let cur = 0, mode = 'pts';
+  let cur = 0;
 
   const renderQ = () => {
     const s = secs[cur];
@@ -191,14 +191,6 @@
         <button type="button" data-act="page">問題の${s.page}ページへ</button>
         ${VID && s.ts !== null ? `<button type="button" class="solid" data-act="play">▶ 解説を再生（${fmt(s.ts)}〜）</button>` : ''}
       </div>
-      <div class="mode" role="tablist">
-        <button type="button" role="tab" data-mode="pts" aria-selected="${mode === 'pts'}">考え方のポイント</button>
-        <button type="button" role="tab" data-mode="ans" aria-selected="${mode === 'ans'}">答え合わせ</button>
-      </div>
-      ${mode === 'pts' ? `
-        <p class="lead">${s.lead}</p>
-        <ol class="pts">${s.points.map(x => `<li>${x}</li>`).join('')}</ol>
-      ` : `
         <div class="score">
           <div class="meter" aria-hidden="true"><i style="width:${s.answers.length ? ok / s.answers.length * 100 : 0}%"></i></div>
           <span>○ ${ok} / ${s.answers.length}問</span>
@@ -215,7 +207,6 @@
             </div>
             ${a[2] ? `<div class="e">${a[2]}</div>` : ''}
           </li>`; }).join('')}</ul>
-      `}
       <div class="qfoot">
         <button type="button" data-act="prev" ${cur === 0 ? 'disabled' : ''}>← 大問${secs[cur - 1]?.no ?? ''}</button>
         <button type="button" data-act="next" ${cur === secs.length - 1 ? 'disabled' : ''}>大問${secs[cur + 1]?.no ?? ''} →</button>
@@ -244,7 +235,6 @@
   $('#qview').addEventListener('click', e => {
     const t = e.target.closest('button'); if (!t) return;
     const s = secs[cur];
-    if (t.dataset.mode) { mode = t.dataset.mode; renderQ(); return; }
     const act = t.dataset.act;
     if (act === 'page') { if (!wide()) setTab('prob'); showPage(s.page); }
     if (act === 'play') { seek(s.ts); if (!wide()) window.scrollTo({ top: stage.offsetTop, behavior: 'smooth' }); }
