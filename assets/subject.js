@@ -39,7 +39,7 @@
   </div></header>
 
   <div class="bar"><div class="wrap">
-    <span class="meta">2026年度 第1回（2月1日）　試験時間 <b>${S.minutes}分</b></span>
+    <span class="meta">試験時間 <b>${S.minutes}分</b></span>
     <div class="timer" id="timer" aria-label="本番タイマー">
       <output id="tout">${S.minutes}:00</output>
       <button type="button" id="tgo">スタート</button>
@@ -77,8 +77,6 @@
     </div>
 
     <section class="side" id="side" aria-label="解説">
-      <h2>${S.headline}</h2>
-      <p class="lead" style="margin:0;color:var(--sub)">${S.overview}</p>
       <div class="allans"><button type="button" id="allans">答えをすべて開く</button></div>
       ${secs.map(s => `
       <article class="sec" id="q${s.no}" data-i="${s.i}">

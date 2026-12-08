@@ -74,7 +74,7 @@ details.ans[open] summary::after{content:"かくす ▴"}
 .cheerbox{margin:26px 0 8px;padding:20px;border-radius:var(--r);background:var(--ai);color:#fff}
 .cheerbox p{margin:0 0 8px;font-family:var(--head);font-size:18px;font-weight:700;line-height:1.7}
 .cheerbox small{color:#c9d2e6;font-weight:700}
-.allans{display:flex;justify-content:flex-end;margin-top:8px}
+.allans{display:flex;justify-content:flex-end;margin-top:14px}
 .allans button{min-height:40px;border-radius:999px;border:1px solid var(--line);background:#fff;padding:4px 14px;font-size:14px;font-weight:700;color:var(--sub)}
 .tabs{display:none}
 
