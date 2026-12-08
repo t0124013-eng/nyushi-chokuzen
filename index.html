@@ -101,7 +101,7 @@
 <!-- ============ 教科カード ============ -->
 <style>
 #subjects h2{font-size:clamp(28px,3.6vw,40px);margin:.2em 0 .3em}
-#subjects .intro{color:var(--sub);margin:0 0 32px;max-width:40em}
+#subjects .intro{color:var(--sub);margin:0 0 32px}
 .books{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .book{--c:var(--ai);position:relative;display:flex;flex-direction:column;background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);text-decoration:none;color:var(--ink);overflow:hidden;transition:transform .2s ease,box-shadow .2s ease;min-height:220px}
 .book:hover{transform:translateY(-4px);box-shadow:0 2px 4px rgba(20,30,60,.08),0 18px 36px rgba(20,30,60,.14)}
@@ -121,7 +121,7 @@
 <section class="band" id="subjects">
   <div class="wrap">
     <h2>教科をえらんで、はじめよう</h2>
-    <p class="intro">どの教科も「問題」と「先生の解説動画」をならべて見られます。2科型の人は国語と算数、4科型の人は理科と社会にも挑戦しましょう。</p>
+    <p class="intro">どの教科も「問題」と「先生の解説動画」をならべて見られます。<br>2科型の人は国語と算数、4科型の人は理科と社会にも挑戦しましょう。</p>
     <div class="books">
       <a class="book" href="kokugo.html" style="--c:var(--kokugo)"><div class="spine"></div><div class="body"><span class="vid" data-v="kokugo">解説動画</span><h3>国語</h3><span class="go">問題と解説を開く<i>→</i></span></div></a>
       <a class="book" href="sansu.html" style="--c:var(--sansu)"><div class="spine"></div><div class="body"><span class="vid" data-v="sansu">解説動画</span><h3>算数</h3><span class="go">問題と解説を開く<i>→</i></span></div></a>
