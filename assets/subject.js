@@ -1,4 +1,5 @@
-/* 教科ページ共通スクリプト：各教科HTMLの window.SUBJECT を読んで画面を組み立てる */
+/* 教科ページ共通スクリプト：各教科HTMLの window.SUBJECT を読んで画面を組み立てる
+   左＝「問題」と「模範解答」を切り替えて表示／右＝解説動画とチャプター */
 {
   const S = window.SUBJECT;
   const $ = (q, el = document) => el.querySelector(q);
@@ -18,10 +19,12 @@
   document.body.classList.add('subj');
   document.body.style.setProperty('--c', `var(--${S.key})`);
 
-  const secs = S.sections.map((s, i) => ({ ...s, i, ts: toSec(s.t), last: (S.sections[i + 1] ? S.sections[i + 1].page : S.pages.length + 1) - 1 }));
-  secs.forEach(s => { if (s.last < s.page) s.last = s.page; });
+  const secs = S.sections.map((s, i) => ({ ...s, i, ts: toSec(s.t) }));
   const VID = vidId(S.video);
-  const introTs = S.intro ? toSec(S.intro.t) : null;
+  const chapters = [...(S.intro && toSec(S.intro.t) !== null ? [{ label: 'はじめに', sub: S.intro.label || '', ts: toSec(S.intro.t), i: -1 }] : []),
+                    ...secs.map(s => ({ label: '大問' + s.no, sub: s.short || s.title.split('（')[0], ts: s.ts, i: s.i, page: s.page }))];
+  /* 模範解答の画像（各教科HTMLで kaito を指定しなければ img/教科-kaito-1.jpg） */
+  const KAITO = S.kaito || ['img/' + S.key + '-kaito-1.jpg'];
 
   document.body.insertAdjacentHTML('afterbegin', `
   <header class="top"><div class="wrap">
@@ -45,59 +48,52 @@
     <a class="btn" href="${S.pdf.kaitou}" target="_blank" rel="noopener">解答用紙を印刷</a>
   </div></div>
 
-  <main class="stage" id="stage" data-tab="prob">
-    <section class="prob" id="prob" aria-label="問題">
-      <div class="ptools">
+  <main class="stage" id="stage">
+    <section class="doc" id="doc" data-view="mondai" aria-label="問題と模範解答">
+      <div class="dtools">
+        <div class="seg" role="tablist" aria-label="表示の切り替え">
+          <button type="button" role="tab" data-view="mondai" aria-selected="true">問題</button>
+          <button type="button" role="tab" data-view="kaito" aria-selected="false">模範解答</button>
+        </div>
         <div class="qchips" id="qchips">${secs.map(s => `<button type="button" data-q="${s.i}">大問${s.no}</button>`).join('')}</div>
         <span class="pg" id="pg">1 / ${S.pages.length}</span>
         <div class="z"><button type="button" data-z="-10" aria-label="縮小">－</button><button type="button" data-z="0" aria-label="幅に合わせる">↔</button><button type="button" data-z="10" aria-label="拡大">＋</button></div>
       </div>
-      <div class="pages" id="pages">
+      <div class="pages" id="mondai">
         ${S.pages.map((p, i) => `<figure class="page" id="p${i + 1}" data-n="${i + 1}">
           ${p.tag ? `<span class="tag">${p.tag}</span>` : ''}
           <img src="${p.src}" alt="${S.name} 問題 ${i + 1}ページ目" loading="${i < 2 ? 'eager' : 'lazy'}" width="${S.pageW}" height="${S.pageH}">
           <span class="no">${i + 1}</span>
         </figure>`).join('')}
       </div>
+      <div class="pages" id="kaito" hidden>
+        ${KAITO.map((src, i) => `<figure class="page kaito"><span class="tag">模範解答</span>
+          <img src="${src}" alt="${S.name} 模範解答 ${i + 1}ページ目" loading="lazy" width="1237" height="1746"></figure>`).join('')}
+      </div>
     </section>
 
-    <div class="split" id="split" role="separator" aria-orientation="vertical" aria-label="問題と解説の幅を調整" tabindex="0"></div>
+    <div class="split" id="split" role="separator" aria-orientation="vertical" aria-label="左右の幅を調整" tabindex="0"></div>
 
-    <aside class="side" id="side" aria-label="解説動画と答え合わせ">
-      <div class="video" id="video">
-        <div class="vbox">
-          ${VID ? '<div class="player"><div id="yt"></div></div>' :
-            '<div class="novid"><i>▶</i><div><b>解説動画は準備中です</b>公開までは、問題と下の解説で学習できます。</div></div>'}
-          <div class="vnote" id="vnote"></div>
-        </div>
-        ${VID ? `<div class="vhead">
-          <span>解説動画</span><span class="now" id="vnow"></span><span class="sp"></span>
-          ${introTs !== null ? `<button type="button" id="vintro">はじめから</button>` : ''}
-          <button type="button" class="mini-btn" id="vmini">小さく表示</button>
-        </div>` : ''}
-        <div class="tabs" role="tablist">
-          <button type="button" role="tab" data-tab="prob" aria-selected="true">問題を見る</button>
-          <button type="button" role="tab" data-tab="side" aria-selected="false">答え合わせ</button>
-        </div>
-      </div>
-
-      <nav class="qnav" aria-label="大問">
-        <div class="qtabs" role="tablist">
-          ${secs.map(s => `<button type="button" class="qtab" role="tab" data-q="${s.i}" aria-selected="false">
-            <b>大問${s.no}${VID && s.ts !== null ? `<span class="dot">▶ ${fmt(s.ts)}</span>` : ''}</b><small>${s.short || s.title.split('：')[0].split('（')[0]}</small></button>`).join('')}
-        </div>
-      </nav>
-
-      <div class="qview" id="qview" aria-live="polite"></div>
+    <aside class="side" id="side" aria-label="解説動画">
+      <div class="player">${VID ? '<div id="yt"></div>' :
+        `<div class="novid"><div><i>▶</i><b>解説動画は準備中です</b><span>公開までは、問題と模範解答で学習できます。</span></div></div>`}</div>
+      <div class="chead"><b>チャプター</b><span>${VID ? '押すとその場面から再生します' : '動画の公開後、押すとその場面から再生できます'}</span></div>
+      <ol class="chaps" id="chaps">
+        ${chapters.map((c, k) => `<li><button type="button" class="chap" data-k="${k}">
+          <span class="cl">${c.label}</span><span class="cs">${c.sub}</span>
+          <span class="ct">${c.ts !== null ? fmt(c.ts) : ''}</span>
+        </button></li>`).join('')}
+      </ol>
+      <div class="cheerbox"><p>${S.cheer.text}</p><small>${S.cheer.from}</small></div>
     </aside>
   </main>`);
 
-  const stage = $('#stage'), prob = $('#prob'), side = $('#side');
+  const stage = $('#stage'), doc = $('#doc');
   const wide = () => matchMedia('(min-width:901px)').matches;
 
   /* ---------- 幅の調整（ドラッグ／矢印キー） ---------- */
-  const setSplit = v => { v = Math.min(75, Math.max(35, v)); document.body.style.setProperty('--split', v + '%'); store.set('split', v); };
-  setSplit(store.get('split', S.split || 58));
+  const setSplit = v => { v = Math.min(72, Math.max(38, v)); document.body.style.setProperty('--split', v + '%'); store.set('split2', v); };
+  setSplit(store.get('split2', S.split || 56));
   const sp = $('#split');
   sp.addEventListener('pointerdown', e => {
     sp.setPointerCapture(e.pointerId); sp.classList.add('drag');
@@ -107,42 +103,53 @@
     sp.addEventListener('pointermove', mv); sp.addEventListener('pointerup', up);
   });
   sp.addEventListener('keydown', e => {
-    const cur = store.get('split', 58);
+    const cur = store.get('split2', 56);
     if (e.key === 'ArrowLeft') setSplit(cur - 3);
     if (e.key === 'ArrowRight') setSplit(cur + 3);
   });
 
-  /* ---------- 問題ビューア ---------- */
+  /* ---------- 問題／模範解答の切り替え ---------- */
+  const pos = { mondai: 0, kaito: 0 };
+  const setView = v => {
+    const now = doc.dataset.view; if (now === v) return;
+    if (wide()) pos[now] = doc.scrollTop;
+    doc.dataset.view = v;
+    $('#mondai').hidden = v !== 'mondai';
+    $('#kaito').hidden = v !== 'kaito';
+    $$('.seg [data-view]').forEach(b => b.setAttribute('aria-selected', b.dataset.view === v));
+    $('#pg').textContent = v === 'kaito' ? (KAITO.length > 1 ? `1 / ${KAITO.length}` : '') : ($('#pg').dataset.m || `1 / ${S.pages.length}`);
+    if (wide()) doc.scrollTop = pos[v];
+  };
+  $$('.seg [data-view]').forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
+
+  /* ---------- 拡大・縮小 ---------- */
   let zoom = store.get('zoom', S.zoom || 100);
-  const setZoom = z => { zoom = Math.min(200, Math.max(50, z)); $('#pages').style.setProperty('--zoom', zoom); store.set('zoom', zoom); };
-  $$('.ptools [data-z]').forEach(b => b.addEventListener('click', () => setZoom(b.dataset.z === '0' ? (S.zoom || 100) : zoom + Number(b.dataset.z))));
+  const setZoom = z => { zoom = Math.min(200, Math.max(50, z)); doc.style.setProperty('--zoom', zoom); store.set('zoom', zoom); };
+  $$('.dtools [data-z]').forEach(b => b.addEventListener('click', () => setZoom(b.dataset.z === '0' ? (S.zoom || 100) : zoom + Number(b.dataset.z))));
   setZoom(zoom);
 
+  /* ---------- 今見ているページと大問 ---------- */
   const secOfPage = n => secs.reduce((a, s) => (n >= s.page ? s : a), secs[0]);
   const pgObs = new IntersectionObserver(es => {
     es.forEach(e => {
-      if (!e.isIntersecting) return;
+      if (!e.isIntersecting || doc.dataset.view !== 'mondai') return;
       const n = Number(e.target.dataset.n);
-      $('#pg').textContent = `${n} / ${S.pages.length}`;
+      const t = `${n} / ${S.pages.length}`;
+      $('#pg').textContent = t; $('#pg').dataset.m = t;
       const s = secOfPage(n);
       $$('#qchips button').forEach(b => b.classList.toggle('here', Number(b.dataset.q) === s.i));
     });
-  }, { root: wide() ? prob : null, rootMargin: '-35% 0px -60% 0px' });
-  $$('.page').forEach(p => pgObs.observe(p));
+  }, { root: wide() ? doc : null, rootMargin: '-35% 0px -60% 0px' });
+  $$('#mondai .page').forEach(p => pgObs.observe(p));
 
   const showPage = n => {
+    setView('mondai');
     const el = $('#p' + n); if (!el) return;
-    if (wide()) prob.scrollTo({ top: el.offsetTop - 60, behavior: 'smooth' });
+    if (wide()) doc.scrollTo({ top: el.offsetTop - 64, behavior: 'smooth' });
     else el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
   };
-
-  /* ---------- スマホのタブ ---------- */
-  const setTab = t => {
-    stage.dataset.tab = t;
-    $$('.tabs [data-tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === t));
-  };
-  $$('.tabs [data-tab]').forEach(b => b.addEventListener('click', () => { setTab(b.dataset.tab); window.scrollTo({ top: stage.offsetTop, behavior: 'smooth' }); }));
+  $$('#qchips button').forEach(b => b.addEventListener('click', () => showPage(secs[Number(b.dataset.q)].page)));
 
   /* ---------- YouTube ---------- */
   let player = null, ready = false;
@@ -155,110 +162,23 @@
       });
     };
     const tag = document.createElement('script'); tag.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(tag);
-    /* 再生位置から「いま解説中の大問」を表示 */
-    let lastI = null;
+    /* 再生中のチャプターを光らせる */
     setInterval(() => {
       if (!ready || !player.getCurrentTime) return;
       const now = player.getCurrentTime();
-      let cur = null; secs.forEach(s => { if (s.ts !== null && now >= s.ts) cur = s; });
-      $('#vnow').textContent = cur ? `いま：大問${cur.no}` : '';
-      $$('.qtab').forEach(b => b.querySelector('.dot')?.classList.toggle('live', cur && Number(b.dataset.q) === cur.i));
-      if (cur && cur.i !== lastI) { lastI = cur.i; }
+      let k = -1; chapters.forEach((c, j) => { if (c.ts !== null && now >= c.ts) k = j; });
+      $$('.chap').forEach((b, j) => b.classList.toggle('live', j === k));
     }, 1000);
-    const mini = store.get('mini', false);
-    side.classList.toggle('mini', mini);
-    $('#vmini').textContent = mini ? '大きく表示' : '小さく表示';
-    $('#vmini').addEventListener('click', e => {
-      const m = side.classList.toggle('mini'); store.set('mini', m);
-      e.currentTarget.textContent = m ? '大きく表示' : '小さく表示';
-    });
-    $('#vintro')?.addEventListener('click', () => seek(introTs));
   }
-  const seek = ts => { if (ready && ts !== null) { player.seekTo(ts, true); player.playVideo(); } };
 
-  /* ---------- 大問の表示 ---------- */
-  const marks = store.get('marks', {});   // { "1-問1": "o" | "x" }
-  let cur = 0;
-
-  const renderQ = () => {
-    const s = secs[cur];
-    const key = a => s.no + '-' + a[0];
-    const done = s.answers.filter(a => marks[key(a)]).length;
-    const ok = s.answers.filter(a => marks[key(a)] === 'o').length;
-    $('#qview').innerHTML = `
-      <div class="qhead"><span class="no">${s.no}</span><h2>${s.title}</h2><span class="tm">${s.time || ''}</span></div>
-      <div class="qacts">
-        <button type="button" data-act="page">問題の${s.page}ページへ</button>
-        ${VID && s.ts !== null ? `<button type="button" class="solid" data-act="play">▶ 解説を再生（${fmt(s.ts)}〜）</button>` : ''}
-      </div>
-        <div class="score">
-          <div class="meter" aria-hidden="true"><i style="width:${s.answers.length ? ok / s.answers.length * 100 : 0}%"></i></div>
-          <span>○ ${ok} / ${s.answers.length}問</span>
-          <button type="button" data-act="openall">すべての答えを見る</button>
-          ${done ? `<button type="button" data-act="clear">やり直す</button>` : ''}
-        </div>
-        <ul class="alist">${s.answers.map(a => {
-          const m = marks[key(a)] || '';
-          return `<li class="arow ${m ? 'open' : ''} ${m === 'o' ? 'ok' : m === 'x' ? 'ng' : ''}" data-k="${key(a)}">
-            <div class="ah"><span class="q">${a[0]}</span>
-              <button type="button" class="reveal">答えを見る</button>
-              <span class="a">${a[1]}</span>
-              <span class="mk"><button type="button" class="o" aria-pressed="${m === 'o'}" aria-label="正解">○</button><button type="button" class="x" aria-pressed="${m === 'x'}" aria-label="不正解">×</button></span>
-            </div>
-            ${a[2] ? `<div class="e">${a[2]}</div>` : ''}
-          </li>`; }).join('')}</ul>
-      <div class="qfoot">
-        <button type="button" data-act="prev" ${cur === 0 ? 'disabled' : ''}>← 大問${secs[cur - 1]?.no ?? ''}</button>
-        <button type="button" data-act="next" ${cur === secs.length - 1 ? 'disabled' : ''}>大問${secs[cur + 1]?.no ?? ''} →</button>
-      </div>
-      ${cur === secs.length - 1 ? `<div class="cheerbox"><p>${S.cheer.text}</p><small>${S.cheer.from}</small></div>` : ''}`;
-
-    $$('.qtab').forEach(b => b.setAttribute('aria-selected', Number(b.dataset.q) === cur));
-    $$('#qchips button').forEach(b => b.classList.toggle('sel', Number(b.dataset.q) === cur));
-    $('.qtab[aria-selected="true"]')?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
-    if (VID) $('#vnote').innerHTML = `<b>大問${s.no}　${s.title}</b>${s.ts !== null ? fmt(s.ts) + 'から解説' : ''}`;
-  };
-
-  const select = (i, { page = true, play = false, top = true } = {}) => {
-    cur = i; renderQ();
-    if (page) showPage(secs[i].page);
-    if (play) seek(secs[i].ts);
-    if (top && wide()) side.scrollTo({ top: 0, behavior: 'smooth' });
-    history.replaceState(null, '', '#q' + secs[i].no);
-  };
-
-  /* 大問タブ（右）と大問チップ（左） */
-  $$('.qtab').forEach(b => b.addEventListener('click', () => select(Number(b.dataset.q), { play: true })));
-  $$('#qchips button').forEach(b => b.addEventListener('click', () => select(Number(b.dataset.q), { play: false, top: false })));
-
-  /* 大問の中のボタン */
-  $('#qview').addEventListener('click', e => {
-    const t = e.target.closest('button'); if (!t) return;
-    const s = secs[cur];
-    const act = t.dataset.act;
-    if (act === 'page') { if (!wide()) setTab('prob'); showPage(s.page); }
-    if (act === 'play') { seek(s.ts); if (!wide()) window.scrollTo({ top: stage.offsetTop, behavior: 'smooth' }); }
-    if (act === 'prev') select(cur - 1);
-    if (act === 'next') select(cur + 1);
-    if (act === 'openall') $$('.arow').forEach(r => r.classList.add('open'));
-    if (act === 'clear') { s.answers.forEach(a => delete marks[s.no + '-' + a[0]]); store.set('marks', marks); renderQ(); }
-    const row = t.closest('.arow');
-    if (row && t.classList.contains('reveal')) row.classList.add('open');
-    if (row && (t.classList.contains('o') || t.classList.contains('x'))) {
-      const v = t.classList.contains('o') ? 'o' : 'x';
-      marks[row.dataset.k] = marks[row.dataset.k] === v ? undefined : v;
-      if (!marks[row.dataset.k]) delete marks[row.dataset.k];
-      store.set('marks', marks); renderQ();
-    }
-  });
-
-  /* #q2 のようなリンクで開いたとき */
-  const fromHash = () => {
-    const no = decodeURIComponent(location.hash.replace('#q', ''));
-    const s = secs.find(x => String(x.no) === no);
-    if (s) setTimeout(() => select(s.i, { play: false }), 200); else renderQ();
-  };
-  window.addEventListener('hashchange', fromHash); fromHash();
+  /* チャプター：動画をその場面へ＋左の問題もその大問へ */
+  $$('.chap').forEach((b, k) => b.addEventListener('click', () => {
+    const c = chapters[k];
+    if (ready && c.ts !== null) { player.seekTo(c.ts, true); player.playVideo(); }
+    if (c.page && wide() && doc.dataset.view === 'mondai') showPage(c.page);
+    $$('.chap').forEach((x, j) => x.classList.toggle('sel', j === k));
+    if (!wide()) window.scrollTo({ top: 0, behavior: 'smooth' });
+  }));
 
   /* ---------- 本番タイマー ---------- */
   let left = S.minutes * 60, tid = null;

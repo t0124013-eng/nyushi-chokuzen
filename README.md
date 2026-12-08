@@ -17,7 +17,7 @@
 
 ## 文面を変える
 - 応援メッセージ：index.html の「応援メッセージ」の部分と、各教科HTMLの最後の `cheer`
-- 答え・解説：各教科HTMLの `sections` の中の answers（[問, 答え, 解き方のひと言]）
+- 模範解答：img/教科-kaito-1.jpg（画像を差し替えると左の「模範解答」に反映）
 
 ## GitHub Pagesで公開する
 1. GitHubで新しいリポジトリを作る（例：sakuragaoka-taisaku）
