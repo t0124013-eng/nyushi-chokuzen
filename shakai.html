@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>社会｜入試直前対策会｜桜丘中学校</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/subject.css">
+</head>
+<body>
+<script>
+window.SUBJECT = {
+  key: 'shakai', name: '社会', minutes: 25,
+
+  /* ▼ YouTubeのURL（またはID）を '' の中に貼るだけで動画が表示されます */
+  video: '',
+  intro: { t: '0:00', label: '出題の全体像' },
+
+  pdf: { mondai: 'pdf/shakai-mondai.pdf', kaitou: 'pdf/shakai-kaitouyoushi.pdf' },
+  pageW: 1075, pageH: 1521, zoom: 90,
+  pages: [
+    { src: 'img/shakai-1.jpg', tag: '大問1' }, { src: 'img/shakai-2.jpg' }, { src: 'img/shakai-3.jpg' }, { src: 'img/shakai-4.jpg' },
+    { src: 'img/shakai-5.jpg' }, { src: 'img/shakai-6.jpg' }, { src: 'img/shakai-7.jpg' },
+    { src: 'img/shakai-8.jpg', tag: '大問2' }, { src: 'img/shakai-9.jpg' }, { src: 'img/shakai-10.jpg' }, { src: 'img/shakai-11.jpg' }, { src: 'img/shakai-12.jpg' },
+    { src: 'img/shakai-13.jpg', tag: '大問3' }, { src: 'img/shakai-14.jpg' }, { src: 'img/shakai-15.jpg' }
+  ],
+
+  headline: '知識を「時代の流れ」と「今のニュース」につなげる',
+  overview: '大阪・関西万博を入り口にした歴史、資料を読む地理、選挙と2025年の出来事を問う公民・時事の3題です。「正しいもの」「間違っているもの」のどちらを選ぶ問題か、必ず確認しましょう。',
+
+  /* t：動画の中でその大問の解説が始まる時刻（例 '3:15'）。未定なら null */
+  sections: [
+    { no: 1, title: '歴史：大阪の歴史（縄文〜現代）', time: '目安 11分', t: null, page: 1,
+      lead: '2025年の大阪・関西万博をきっかけに、大阪の歴史を縄文時代から現代までたどる問題。',
+      points: [
+        '問1は指定語句（温暖・氷河）を使い、使った言葉に下線を引くのを忘れずに',
+        '宗派と開いた人をセットで：法然＝浄土宗、親鸞＝浄土真宗、日蓮＝日蓮宗、栄西＝臨済宗',
+        '遣唐使で来日したのは鑑真。行基は奈良時代の日本の僧',
+        '信長・秀吉の流れ：桶狭間 → 長篠 → 太閤検地・刀狩 → 朝鮮出兵',
+        '問10はグラフ読み取り。1897年の輸入は「綿花」が中心に変わっている'
+      ],
+      answers: [
+        ['問1', '気候が温暖になり、氷河が溶けて海水面が上昇したから。', '「温暖」「氷河」に下線'],
+        ['問2(1)', 'イ', '親鸞'],
+        ['問2(2)', 'ウ', '加賀の一向一揆'],
+        ['問3', '大山（大仙）古墳', '漢字で'],
+        ['問4', 'ア', '難波：四天王寺、斑鳩：法隆寺'],
+        ['問5(1)', 'ウ', '来日したのは鑑真'],
+        ['問5(2)', '菅原道真', '894年、遣唐使の停止'],
+        ['問6', 'エ', '後鳥羽上皇は承久の乱で幕府に敗れた'],
+        ['問7', 'ア', 'A 勘合貿易・C 琉球の船'],
+        ['問8', 'ア', 'A→D→B→C'],
+        ['問9', 'エ', '五街道の起点は江戸の日本橋'],
+        ['問10', 'イ', '1897年の輸入は綿花が最大'],
+        ['問11', 'エ', '日中共同声明は1972年']
+      ] },
+    { no: 2, title: '地理：日本と世界の地域', time: '目安 7分', t: null, page: 8,
+      lead: '都道府県の形、都市の説明文、雨温図、発電所、世界自然遺産の山地、世界の山岳地帯。資料から特徴を読み取ります。',
+      points: [
+        '都市の説明文は「アジアの玄関口」「祇園山笠」「屋台」などのキーワードで決める',
+        '雨温図は「いちばん雨が多い月」と「冬の気温」に注目',
+        'ダムを使う水力発電は、地形の条件が必要で、自然への影響も大きい',
+        '白神山地のように保護のため入山が制限されている地域もある'
+      ],
+      answers: [
+        ['問1', 'ウ', '中国・四国地方'],
+        ['問2', '福岡', ''],
+        ['問3', 'ウ', ''],
+        ['問4', 'ウ', '水力発電は地形の制約を受ける'],
+        ['問5', 'エ', '白神山地は立ち入りが制限される地域がある'],
+        ['問6', 'エ', '氷河がつくったホルン・氷河湖 → スイス']
+      ] },
+    { no: 3, title: '公民・時事：選挙と2025年の出来事', time: '目安 7分', t: null, page: 13,
+      lead: '「ハング・パーラメント（宙づりの議会）」を入り口に、選挙・憲法・税・国際協力、そして2025年のニュースを問います。',
+      points: [
+        'ドント方式は、表の空らんを全部うめてから大きい順に定数まで丸をつける',
+        '国の財政は税金だけでは足りず、国債を発行している',
+        '青年海外協力隊を送り出しているのはJICA（国際協力機構）',
+        '時事問題は、1年間の大きなニュースを「誰が・何を」で整理しておく'
+      ],
+      answers: [
+        ['問1', 'エ', 'さくら党3人・あすか党2人・おうじ党1人'],
+        ['問2', 'ウ', ''],
+        ['問3', 'イ', '国債は発行されている'],
+        ['問4', 'イ', 'JICA'],
+        ['問5', 'ウ', '知事の任期は4年'],
+        ['問6(1)', '日本維新の会', '正式名称で'],
+        ['問6(2)', 'バチカン（ヴァチカン市国）', '']
+      ] }
+  ],
+
+  cheer: { text: 'ばらばらに覚えた知識が、1本の線でつながる瞬間を楽しもう。', from: '桜丘中学校より' }
+};
+</script>
+<script src="assets/subject.js"></script>
+</body>
+</html>

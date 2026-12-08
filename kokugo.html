@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>国語｜入試直前対策会｜桜丘中学校</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/subject.css">
+</head>
+<body>
+<script>
+window.SUBJECT = {
+  key: 'kokugo', name: '国語', minutes: 45,
+
+  /* ▼ YouTubeのURL（またはID）を '' の中に貼るだけで動画が表示されます */
+  video: '',
+  intro: { t: '0:00', label: '出題の全体像' },
+
+  pdf: { mondai: 'pdf/kokugo-mondai.pdf', kaitou: 'pdf/kokugo-kaitouyoushi.pdf' },
+  pageW: 1521, pageH: 1075, zoom: 100,
+  pages: [
+    { src: 'img/kokugo-1.jpg', tag: '大問一' }, { src: 'img/kokugo-2.jpg' }, { src: 'img/kokugo-3.jpg' }, { src: 'img/kokugo-4.jpg' },
+    { src: 'img/kokugo-5.jpg', tag: '大問一〜二' }, { src: 'img/kokugo-6.jpg' }, { src: 'img/kokugo-7.jpg' }, { src: 'img/kokugo-8.jpg' },
+    { src: 'img/kokugo-9.jpg' }, { src: 'img/kokugo-10.jpg' }, { src: 'img/kokugo-11.jpg' }
+  ],
+
+  headline: '線を引きながら読み、答えの「根拠」を本文から探す',
+  overview: '説明文と物語の2題です。どちらも記号問題が多く、本文中の言葉を使って答える問題もあります。「なんとなく」で選ばず、本文のどこに書いてあるかを確かめる習慣が得点につながります。',
+
+  /* t：動画の中でその大問の解説が始まる時刻（例 '3:15'）。未定なら null */
+  sections: [
+    { no: '一', title: '説明文（自己否定と「自分を愛する」こと）', time: '目安 20分', t: null, page: 1,
+      lead: '太陽と大地の図を使って、「自分を愛せない状態」とはどういうことかを説明する文章。本文と図１〜６を行き来しながら読みます。',
+      points: [
+        '図が出てきたら「この図は本文のどの段落の説明か」を確認してから先へ進む',
+        '「自己否定」「自己不信」「自信」など、似た言葉の意味のちがいに線を引いて区別する',
+        '問五は抜き出し。「〜から。」に続く形と、最初と最後の5字の数え方に注意',
+        '問六・問九のような空欄補充は、空欄の前後の文の「つながり（だから・しかし）」から考える',
+        '問八は10〜15字。本文の言葉をそのまま使い、「〜人」の形にまとめる'
+      ],
+      answers: [
+        ['問一', 'A 分厚（い）　B 強（いる）　C 賞賛　D 輪　E 成就', 'とめ・はね・送りがなまでていねいに'],
+        ['問二', 'A オ　B イ　C エ', ''],
+        ['問三', '顔', ''],
+        ['問四', 'ア', ''],
+        ['問五', '今の自分の　〜　ようがない（から。）', '抜き出しは最初と最後の5字。字数と形を確認'],
+        ['問六', 'X ア　Y イ　Z ア', '同じ記号を何度使ってもよい問題'],
+        ['問七', 'オ', ''],
+        ['問八', '自分で自分を嫌っている人', ''],
+        ['問九', 'エ', ''],
+        ['問十', 'ウ', '筆者の主張は、最後の段落とくり返し出てくる言葉に注目']
+      ] },
+    { no: '二', title: '物語（濱野京子『with you』より）', time: '目安 22分', t: null, page: 5,
+      lead: '夜の公園で出会った悠人（ゆうと）と朱音（あかね）。母の病気で家のことを引き受けている朱音の事情と、言葉の裏にある気持ちを読み取ります。',
+      points: [
+        '悠人と朱音の関係、朱音の家族（母・兄・単身赴任中の父）と家の事情を最初に整理する',
+        '「笑う」「唇を結ぶ」など表情やしぐさは、気持ちのサイン。言葉と本心がずれる場面に注意',
+        '問五の記述は「〜ため。」で結ぶ。15〜25字に収まるよう要素をしぼる',
+        '問九の○×は「本文に書いてあるか」で判断。言いすぎ・書いていないことは×'
+      ],
+      answers: [
+        ['問一', 'A 明（かす）　B 事情　C 晩秋　D 代（わり）　E 看病', ''],
+        ['問二', 'a エ　b ア', '言葉の意味は文脈で確かめる'],
+        ['問三', 'Ⅰ オ　Ⅱ エ　Ⅲ イ　Ⅳ ア　Ⅴ ウ', '同じ記号は二度使えない。確実なものから埋める'],
+        ['問四', 'オ', ''],
+        ['問五', '朱音に自分がいることを気がつかせるため。', '「何のために音を立てたのか」を考える'],
+        ['問六', 'イ', ''],
+        ['問七', 'ウ', ''],
+        ['問八', 'ア', ''],
+        ['問九', 'ア○　イ×　ウ○　エ×　オ○', '']
+      ] }
+  ],
+
+  cheer: { text: '答えは必ず本文の中にあります。あせらず、自分の引いた線を信じて。', from: '桜丘中学校より' }
+};
+</script>
+<script src="assets/subject.js"></script>
+</body>
+</html>
