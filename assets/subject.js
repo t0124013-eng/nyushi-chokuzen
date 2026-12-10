@@ -77,13 +77,6 @@
     <aside class="side" id="side" aria-label="解説動画">
       <div class="player">${VID ? '<div id="yt"></div>' :
         `<div class="novid"><div><i>▶</i><b>解説動画は準備中です</b><span>公開までは、問題と模範解答で学習できます。</span></div></div>`}</div>
-      <div class="chead"><b>チャプター</b><span>${VID ? '押すとその場面から再生します' : '動画の公開後、押すとその場面から再生できます'}</span></div>
-      <ol class="chaps" id="chaps">
-        ${chapters.map((c, k) => `<li><button type="button" class="chap" data-k="${k}">
-          <span class="cl">${c.label}</span><span class="cs">${c.sub}</span>
-          <span class="ct">${c.ts !== null ? fmt(c.ts) : ''}</span>
-        </button></li>`).join('')}
-      </ol>
       <div class="cheerbox"><p>${S.cheer.text}</p><small>${S.cheer.from}</small></div>
     </aside>
   </main>`);
@@ -162,23 +155,7 @@
       });
     };
     const tag = document.createElement('script'); tag.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(tag);
-    /* 再生中のチャプターを光らせる */
-    setInterval(() => {
-      if (!ready || !player.getCurrentTime) return;
-      const now = player.getCurrentTime();
-      let k = -1; chapters.forEach((c, j) => { if (c.ts !== null && now >= c.ts) k = j; });
-      $$('.chap').forEach((b, j) => b.classList.toggle('live', j === k));
-    }, 1000);
   }
-
-  /* チャプター：動画をその場面へ＋左の問題もその大問へ */
-  $$('.chap').forEach((b, k) => b.addEventListener('click', () => {
-    const c = chapters[k];
-    if (ready && c.ts !== null) { player.seekTo(c.ts, true); player.playVideo(); }
-    if (c.page && wide() && doc.dataset.view === 'mondai') showPage(c.page);
-    $$('.chap').forEach((x, j) => x.classList.toggle('sel', j === k));
-    if (!wide()) window.scrollTo({ top: 0, behavior: 'smooth' });
-  }));
 
   /* ---------- 本番タイマー ---------- */
   let left = S.minutes * 60, tid = null;

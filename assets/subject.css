@@ -66,7 +66,7 @@ body.subj{--c:var(--ai);--split:56%}
 .chap.sel{border-color:rgba(255,255,255,.4)}
 .chap.live{background:var(--c);border-color:var(--c)}
 .chap.live .cs,.chap.live .ct{color:#fff}
-.cheerbox{margin-top:22px;padding:16px 18px;border-radius:var(--r);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}
+.cheerbox{margin-top:18px;padding:16px 18px;border-radius:var(--r);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}
 .cheerbox p{margin:0 0 6px;font-family:var(--head);font-size:17px;font-weight:700;line-height:1.7}
 .cheerbox small{color:#aab6d0;font-weight:700}
 
@@ -77,8 +77,6 @@ body.subj{--c:var(--ai);--split:56%}
   .stage{display:flex;flex-direction:column;height:auto}
   .split{display:none}
   .side{order:-1;overflow:visible;padding:8px 10px 10px;position:sticky;top:0;z-index:20;box-shadow:0 6px 14px -8px rgba(0,0,0,.4)}
-  .side .chead{display:none}
-  .chaps{margin-top:8px}
   .chaps{grid-auto-flow:column;grid-auto-columns:max-content;overflow-x:auto;scrollbar-width:none}
   .chap{min-height:48px;grid-template-columns:auto auto;padding:6px 12px}
   .chap .cs{display:none}
