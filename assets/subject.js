@@ -25,6 +25,10 @@
                     ...secs.map(s => ({ label: '大問' + s.no, sub: s.short || s.title.split('（')[0], ts: s.ts, i: s.i, page: s.page }))];
   /* 模範解答の画像（各教科HTMLで kaito を指定しなければ img/教科-kaito-1.jpg） */
   const KAITO = S.kaito || ['img/' + S.key + '-kaito-1.jpg'];
+  /* 左の切り替え：問題・模範解答（＋各教科HTMLに keiko があれば「傾向と解説」） */
+  const EXTRA = [{ id: 'kaito', label: '模範解答', pages: KAITO, w: 1237, h: 1746 }];
+  if (S.keiko) EXTRA.push({ id: 'keiko', label: '傾向と解説', pages: S.keiko.pages, w: S.keiko.w, h: S.keiko.h });
+  const VIEWS = ['mondai', ...EXTRA.map(v => v.id)];
 
   document.body.insertAdjacentHTML('afterbegin', `
   <header class="top"><div class="wrap">
@@ -46,6 +50,7 @@
     <span class="sp"></span>
     <a class="btn" href="${S.pdf.mondai}" target="_blank" rel="noopener">問題を印刷</a>
     <a class="btn" href="${S.pdf.kaitou}" target="_blank" rel="noopener">解答用紙を印刷</a>
+    ${S.pdf.keiko ? `<a class="btn" href="${S.pdf.keiko}" target="_blank" rel="noopener">傾向と解説を印刷</a>` : ''}
   </div></div>
 
   <main class="stage" id="stage">
@@ -53,7 +58,7 @@
       <div class="dtools">
         <div class="seg" role="tablist" aria-label="表示の切り替え">
           <button type="button" role="tab" data-view="mondai" aria-selected="true">問題</button>
-          <button type="button" role="tab" data-view="kaito" aria-selected="false">模範解答</button>
+          ${EXTRA.map(v => `<button type="button" role="tab" data-view="${v.id}" aria-selected="false">${v.label}</button>`).join('')}
         </div>
         <div class="qchips" id="qchips">${secs.map(s => `<button type="button" data-q="${s.i}">大問${s.no}</button>`).join('')}</div>
         <span class="pg" id="pg">1 / ${S.pages.length}</span>
@@ -66,9 +71,10 @@
           <span class="no">${i + 1}</span>
         </figure>`).join('')}
       </div>
-      <div class="pages" id="kaito" hidden>
-        ${KAITO.map((src, i) => `<figure class="page kaito"><span class="tag">模範解答</span>
-          <img src="${src}" alt="${S.name} 模範解答 ${i + 1}ページ目" loading="lazy" width="1237" height="1746"></figure>`).join('')}
+      ${EXTRA.map(v => `<div class="pages" id="${v.id}" hidden>
+        ${v.pages.map((src, i) => `<figure class="page ${v.id}"><span class="tag">${v.label}</span>
+          <img src="${src}" alt="${S.name} ${v.label} ${i + 1}ページ目" loading="lazy" width="${v.w}" height="${v.h}"></figure>`).join('')}
+      </div>`).join('')}
       </div>
     </section>
 
@@ -102,16 +108,16 @@
   });
 
   /* ---------- 問題／模範解答の切り替え ---------- */
-  const pos = { mondai: 0, kaito: 0 };
+  const pos = {};
   const setView = v => {
     const now = doc.dataset.view; if (now === v) return;
     if (wide()) pos[now] = doc.scrollTop;
     doc.dataset.view = v;
-    $('#mondai').hidden = v !== 'mondai';
-    $('#kaito').hidden = v !== 'kaito';
+    VIEWS.forEach(id => { $('#' + id).hidden = id !== v; });
     $$('.seg [data-view]').forEach(b => b.setAttribute('aria-selected', b.dataset.view === v));
-    $('#pg').textContent = v === 'kaito' ? (KAITO.length > 1 ? `1 / ${KAITO.length}` : '') : ($('#pg').dataset.m || `1 / ${S.pages.length}`);
-    if (wide()) doc.scrollTop = pos[v];
+    const ex = EXTRA.find(x => x.id === v);
+    $('#pg').textContent = ex ? (ex.pages.length > 1 ? `${ex.pages.length}ページ` : '') : ($('#pg').dataset.m || `1 / ${S.pages.length}`);
+    if (wide()) doc.scrollTop = pos[v] || 0;
   };
   $$('.seg [data-view]').forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
 
