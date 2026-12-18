@@ -29,6 +29,10 @@
   const EXTRA = [{ id: 'kaito', label: '模範解答', pages: KAITO, w: 1237, h: 1746 }];
   if (S.keiko) EXTRA.push({ id: 'keiko', label: '傾向と解説', pages: S.keiko.pages, w: S.keiko.w, h: S.keiko.h });
   const VIEWS = ['mondai', ...EXTRA.map(v => v.id)];
+  /* 修正のお知らせ（各教科HTMLに notice があれば、その表示の上に案内を出す） */
+  const NOTICE = S.notice || null;
+  let noticeClosed = false;
+  if (NOTICE) { try { noticeClosed = localStorage.getItem('sk-notice-' + S.key + '-' + NOTICE.id) === '1'; } catch (e) {} }
 
   document.body.insertAdjacentHTML('afterbegin', `
   <header class="top"><div class="wrap">
@@ -50,7 +54,7 @@
     <span class="sp"></span>
     <a class="btn" href="${S.pdf.mondai}" target="_blank" rel="noopener">問題を印刷</a>
     <a class="btn" href="${S.pdf.kaitou}" target="_blank" rel="noopener">解答用紙を印刷</a>
-    ${S.pdf.keiko ? `<a class="btn" href="${S.pdf.keiko}" target="_blank" rel="noopener">傾向と解説を印刷</a>` : ''}
+    ${S.pdf.keiko ? `<a class="btn${NOTICE && NOTICE.view === 'keiko' ? ' upd' : ''}" href="${S.pdf.keiko}" target="_blank" rel="noopener">傾向と解説を印刷${NOTICE && NOTICE.view === 'keiko' && NOTICE.print ? NOTICE.print : ''}</a>` : ''}
   </div></div>
 
   <main class="stage" id="stage">
@@ -58,7 +62,7 @@
       <div class="dtools">
         <div class="seg" role="tablist" aria-label="表示の切り替え">
           <button type="button" role="tab" data-view="mondai" aria-selected="true">問題</button>
-          ${EXTRA.map(v => `<button type="button" role="tab" data-view="${v.id}" aria-selected="false">${v.label}</button>`).join('')}
+          ${EXTRA.map(v => `<button type="button" role="tab" data-view="${v.id}" aria-selected="false">${v.label}${NOTICE && NOTICE.view === v.id ? '<span class="seg-upd">更新</span>' : ''}</button>`).join('')}
         </div>
         <div class="qchips" id="qchips">${secs.map(s => `<button type="button" data-q="${s.i}">大問${s.no}</button>`).join('')}</div>
         <span class="pg" id="pg">1 / ${S.pages.length}</span>
@@ -72,6 +76,11 @@
         </figure>`).join('')}
       </div>
       ${EXTRA.map(v => `<div class="pages" id="${v.id}" hidden>
+        ${NOTICE && NOTICE.view === v.id && !noticeClosed ? `<div class="upd-note" role="status">
+          <span class="un-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
+          <div><b>${NOTICE.date}に内容を一部修正しました</b><span>${NOTICE.text}</span></div>
+          <button type="button" class="un-x" aria-label="お知らせを閉じる">×</button>
+        </div>` : ''}
         ${v.pages.map((src, i) => `<figure class="page ${v.id}"><span class="tag">${v.label}</span>
           <img src="${src}" alt="${S.name} ${v.label} ${i + 1}ページ目" loading="lazy" width="${v.w}" height="${v.h}"></figure>`).join('')}
       </div>`).join('')}
@@ -120,6 +129,11 @@
     if (wide()) doc.scrollTop = pos[v] || 0;
   };
   $$('.seg [data-view]').forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
+  $$('.upd-note .un-x').forEach(b => b.addEventListener('click', () => {
+    b.closest('.upd-note').remove();
+    try { localStorage.setItem('sk-notice-' + S.key + '-' + NOTICE.id, '1'); } catch (e) {}
+  }));
+  { const h = location.hash.replace('#view-', ''); if (location.hash.startsWith('#view-') && VIEWS.includes(h)) setView(h); }
 
   /* ---------- 拡大・縮小 ---------- */
   let zoom = store.get('zoom', S.zoom || 100);

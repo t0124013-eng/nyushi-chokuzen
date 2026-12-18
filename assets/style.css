@@ -49,3 +49,17 @@ button{font:inherit;cursor:pointer}
 .foot{background:var(--ai);color:#c9d2e6;font-size:14px;padding:36px 0 48px}
 .foot .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap;align-items:center}
 .foot a{color:#fff}
+
+/* ---------- 修正のお知らせ ---------- */
+.top nav a.upd{position:relative}
+.top nav a.upd::after{content:"";position:absolute;top:6px;right:4px;width:8px;height:8px;border-radius:50%;background:var(--sakura)}
+.notice{background:#fbe9ed;border-bottom:1px solid #f3c9d3}
+.notice[hidden]{display:none}
+.notice .wrap{display:flex;align-items:center;gap:8px 16px;padding-block:12px;flex-wrap:wrap}
+.nt-tag{flex:none;font-size:13px;font-weight:700;color:#fff;background:#b24a63;border-radius:999px;padding:3px 12px}
+.nt-date{flex:none;font-family:var(--head);font-weight:900;font-size:16px;color:#8e3550}
+.nt-text{flex:1 1 20em;font-size:16px;color:#3a1f29;line-height:1.6}
+.nt-go{flex:none;font-weight:700;font-size:15px;text-decoration:none;color:#b24a63;min-height:40px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;border:1.5px solid #b24a63}
+.nt-go:hover{background:#b24a63;color:#fff}
+.nt-x{flex:none;width:40px;height:40px;border-radius:50%;border:0;background:transparent;color:#8e3550;font-size:20px}
+.nt-x:hover{background:rgba(178,74,99,.1)}

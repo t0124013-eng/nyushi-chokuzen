@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261211">
+<link rel="stylesheet" href="assets/style.css?v=20261218">
 </head>
 <body>
 
@@ -20,10 +20,29 @@
       桜丘中学校　入試直前対策会
     </a>
     <nav aria-label="教科">
-      <a href="kokugo.html">国語</a><a href="sansu.html">算数</a><a href="rika.html">理科</a><a href="shakai.html">社会</a>
+      <a href="kokugo.html">国語</a><a href="sansu.html" class="upd" aria-label="算数（12月18日更新）">算数</a><a href="rika.html">理科</a><a href="shakai.html">社会</a>
     </nav>
   </div>
 </header>
+
+<!-- ============ 修正のお知らせ（×で閉じるとその端末では次から出ない） ============ -->
+<div class="notice" id="notice" role="status" data-id="20261218" hidden>
+  <div class="wrap">
+    <span class="nt-tag">お知らせ</span>
+    <span class="nt-date">12月18日</span>
+    <span class="nt-text">算数の「傾向と解説」の内容を一部修正しました。印刷した方は、新しい版をご利用ください。</span>
+    <a class="nt-go" href="sansu.html#view-keiko">算数を開く →</a>
+    <button type="button" class="nt-x" aria-label="お知らせを閉じる">×</button>
+  </div>
+</div>
+<script>
+{
+  const n = document.getElementById('notice'), key = 'sk-notice-' + n.dataset.id;
+  let closed = false; try { closed = localStorage.getItem(key) === '1'; } catch (e) {}
+  if (!closed) n.hidden = false;
+  n.querySelector('.nt-x').addEventListener('click', () => { n.hidden = true; try { localStorage.setItem(key, '1'); } catch (e) {} });
+}
+</script>
 
 <!-- ============ ヒーロー ============ -->
 <style>
@@ -110,6 +129,7 @@
 .book .body{padding:22px 22px 20px;display:flex;flex-direction:column;flex:1}
 .book .yr{font-size:13px;color:var(--sub);font-weight:700}
 .book h3{font-size:48px;font-weight:900;color:var(--c);margin:28px 0 24px;letter-spacing:.06em}
+.upd-badge{align-self:flex-start;margin-bottom:-18px;font-size:12px;font-weight:700;color:#fff;background:#b24a63;border-radius:999px;padding:3px 10px}
 .book dl{margin:0 0 18px;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:15px}
 .book dt{color:var(--sub)}
 .book dd{margin:0;font-weight:700;text-align:right}
@@ -125,7 +145,7 @@
     <p class="intro">どの教科も「問題」と「先生の解説動画」をならべて見られます。<br>2科型の人は国語と算数、4科型の人は理科と社会にも挑戦しましょう。</p>
     <div class="books">
       <a class="book" href="kokugo.html" style="--c:var(--kokugo)"><div class="spine"></div><div class="body"><span class="vid" data-v="kokugo">解説動画</span><h3>国語</h3><span class="go">問題と解説を開く<i>→</i></span></div></a>
-      <a class="book" href="sansu.html" style="--c:var(--sansu)"><div class="spine"></div><div class="body"><span class="vid" data-v="sansu">解説動画</span><h3>算数</h3><span class="go">問題と解説を開く<i>→</i></span></div></a>
+      <a class="book" href="sansu.html" style="--c:var(--sansu)"><div class="spine"></div><div class="body"><span class="vid" data-v="sansu">解説動画</span><span class="upd-badge">12/18 更新</span><h3>算数</h3><span class="go">問題と解説を開く<i>→</i></span></div></a>
       <a class="book" href="rika.html" style="--c:var(--rika)"><div class="spine"></div><div class="body"><span class="vid" data-v="rika">解説動画</span><h3>理科</h3><span class="go">問題と解説を開く<i>→</i></span></div></a>
       <a class="book" href="shakai.html" style="--c:var(--shakai)"><div class="spine"></div><div class="body"><span class="vid" data-v="shakai">解説動画</span><h3>社会</h3><span class="go">問題と解説を開く<i>→</i></span></div></a>
     </div>

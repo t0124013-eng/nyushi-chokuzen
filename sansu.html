@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261211">
-<link rel="stylesheet" href="assets/subject.css?v=20261211">
+<link rel="stylesheet" href="assets/style.css?v=20261218">
+<link rel="stylesheet" href="assets/subject.css?v=20261218">
 </head>
 <body>
 <script>
@@ -20,6 +20,10 @@ window.SUBJECT = {
   video: 'https://youtu.be/vxQbSofV3-Q',
   /* ▼ 動画の「はじめに」の開始時刻（例 '0:00'）。不要なら intro: null */
   intro: { t: '0:00', label: '出題の全体像' },
+
+  /* 修正のお知らせ（id を変えると、閉じた人にもまた表示される） */
+  notice: { id: '20261218', view: 'keiko', date: '12月18日', print: '（12/18版）',
+            text: '解説の一部を見直し、新しい版に差し替えています。前の版を印刷した方は、お手数ですが新しい版をご利用ください。' },
 
   /* 傾向と解説（2027年度入試の傾向資料） */
   keiko: { pages: ['img/sansu-keiko2-1.jpg', 'img/sansu-keiko2-2.jpg', 'img/sansu-keiko2-3.jpg', 'img/sansu-keiko2-4.jpg', 'img/sansu-keiko2-5.jpg', 'img/sansu-keiko2-6.jpg'], w: 1241, h: 1754 },
@@ -104,6 +108,6 @@ window.SUBJECT = {
   cheer: { text: '最後の1分まで、あきらめずに見直そう。その1分が合格を引きよせます。', from: '桜丘中学校より' }
 };
 </script>
-<script src="assets/subject.js?v=20261211"></script>
+<script src="assets/subject.js?v=20261218"></script>
 </body>
 </html>

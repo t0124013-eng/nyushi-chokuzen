@@ -97,3 +97,15 @@ body.subj{--c:var(--ai);--split:56%}
   .qchips{order:5;flex:1 1 100%}
 }
 .doc:not([data-view="mondai"]) .qchips{display:none}
+
+/* ---------- 修正のお知らせ ---------- */
+.seg button{position:relative}
+.seg-upd{position:absolute;top:-7px;right:-6px;font-size:11px;font-weight:700;color:#fff;background:#b24a63;border-radius:999px;padding:1px 7px;line-height:1.5}
+.bar .btn.upd{border-color:#b24a63;color:#8e3550}
+.upd-note{width:calc(var(--zoom,100) * 1%);box-sizing:border-box;display:flex;gap:14px;align-items:flex-start;background:#fff;border:1.5px solid #f3c9d3;border-radius:14px;padding:14px 16px}
+.upd-note .un-ic{flex:none;width:36px;height:36px;border-radius:50%;background:#fbe9ed;color:#b24a63;display:grid;place-items:center}
+.upd-note div{flex:1;display:flex;flex-direction:column;gap:4px}
+.upd-note b{font-size:16px;color:#8e3550}
+.upd-note span{font-size:14px;line-height:1.7;color:#3a4052}
+.upd-note .un-x{flex:none;width:40px;height:40px;border-radius:50%;border:0;background:transparent;color:#8e3550;font-size:18px}
+@media (max-width:900px){.upd-note{width:100%}}
